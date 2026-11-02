@@ -10,9 +10,9 @@
 
 | STT | Họ và Tên | MSSV | GitHub Username | Vai trò chính |
 |:---:|:---|:---:|:---:|:---|
-| 1 | Đinh Như Phát | 24122002 | `dnhuphatpy06` | Trưởng nhóm / Phụ trách Mục 1, 2 (khám phá) & Câu hỏi 1, 2 |
-| 2 | Từ Văn Khôi | 24122019 | `Khoi-Tu-2303` | Thành viên / Phụ trách Mục 2 (khám phá) & Câu hỏi 5, 6 (ML) |
-| 3 | Trần Lê Minh Đức | 24122031 | `tlmduc7796` | Thành viên / Phụ trách Mục 2 (khám phá) & Câu hỏi 3, 4 |
+| 1 | Đinh Như Phát | 24122002 | `dnhuphatpy06` | Trưởng nhóm / Phụ trách Mục 3.2 & Câu hỏi 1, 2 |
+| 2 | Từ Văn Khôi | 24122019 | `Khoi-Tu-2303` | Thành viên / Phụ trách Mục 3.2 & Câu hỏi 5, 6 (ML) |
+| 3 | Trần Lê Minh Đức | 24122031 | `tlmduc7796` | Thành viên / Phụ trách Mục 3.1, 3.2 & Câu hỏi 3, 4 |
 
 ### 1.2 Phân công câu hỏi nghiên cứu 
 * Mỗi thành viên chịu trách nhiệm 2 câu hỏi nghiên cứu từ khâu chuẩn bị dữ liệu, phân tích, trực quan hóa đến báo cáo kết quả:
@@ -22,8 +22,20 @@
 
 ### 1.3 Phân chia công việc chi tiết  
 
+Bảng phân chia công việc chi tiết:
 
----
+| Giai đoạn | Công việc cụ thể | Người phụ trách chính | Sản phẩm đầu ra |
+| :--- | :--- | :---: | :--- |
+| **Giai đoạn 1: Khởi tạo & Thu thập dữ liệu** | • Khởi tạo cấu trúc dự án, `.gitignore`, môi trường `environment.yml`.<br>• Tải và xác thực dữ liệu thô (`Accident_Information.csv`, `Vehicle_Information.csv`).<br>• Thực hiện **Mục 3.1 (Data Collection)**: Trả lời 5 câu hỏi về chủ đề, nguồn gốc, giấy phép (OGL v3.0), phương pháp thu thập (STATS19) và lý do chọn đề tài. | **Trần Lê Minh Đức**<br>*(Hỗ trợ: Cả nhóm)* | • File `environment.yml`, `requirements.txt`<br>• Mục 3.1 hoàn chỉnh trong `01_collection_exploration.ipynb` |
+| **Giai đoạn 2: Khám phá dữ liệu (EDA)** | • **Overview & Tiền xử lý sơ bộ**: Kích thước (rows/cols), ý nghĩa từng dòng/cột, xử lý trùng lặp (`drop_duplicates`), ép kiểu dữ liệu (`Date` $\rightarrow$ datetime, `Time`, categorical). | **Đinh Như Phát** | • Mục 3.2 (Overview, Data Types) trong `01_collection_exploration.ipynb` |
+| | • **Phân tích Cột dạng số (Numerical)**: Kiểm tra hình dạng phân bố (skewness), tính hợp lý của min/max, phát hiện ngoại lai (IQR/z-score) và giá trị mã lỗi (`-1`, `999`).<br>• **Phân tích Mối quan hệ (Relationships)**: Tương quan giữa các biến số, ma trận tương quan. | **Từ Văn Khôi** | • Mục 3.2 (Numerical, Relationships) trong `01_collection_exploration.ipynb` |
+| | • **Phân tích Cột phân loại (Categorical)**: Số giá trị phân biệt (`nunique`), độ cân bằng nhãn, xử lý nhãn không nhất quán/viết hoa thường, gộp nhóm nhãn hiếm.<br>• **Dữ liệu bị thiếu (Missing Data)**: Thống kê tỷ lệ missing %, xác định cơ chế thiếu và chiến lược xử lý (drop, impute, category riêng). | **Trần Lê Minh Đức** | • Mục 3.2 (Categorical, Missing Data) trong `01_collection_exploration.ipynb` |
+| | • **Tổng kết EDA**: Viết 3–5 quan sát cốt lõi, vấn đề chất lượng dữ liệu và kế hoạch tiền xử lý chuẩn bị cho các câu hỏi nghiên cứu. | **Cả nhóm** | • Bảng tóm tắt kết thúc Mục 3.2 trong `01_collection_exploration.ipynb` |
+| **Giai đoạn 3: Phân tích Non-ML** | • **Câu hỏi 1 (Q1)**: Phân tích tương tác giữa thời tiết xấu x khung giờ cao điểm đến tỷ lệ tai nạn nghiêm trọng (D2: Reshaping & time, D4: Confounder, D5: Quantifying uncertainty).<br>• **Câu hỏi 2 (Q2)**: Đánh giá hiệu quả giảm thiểu tai nạn của hệ thống đèn đường ban đêm tại Urban vs Rural (D3: Derived variables, D4: Confounder, D6: Robustness check). | **Đinh Như Phát** | • Phân tích chi tiết Q1, Q2 trong `02_analysis.ipynb`<br>• Tối thiểu 2 biểu đồ trực quan chuẩn hóa cho mỗi câu hỏi |
+| | • **Câu hỏi 3 (Q3)**: Phân tích nhân khẩu học tài xế (lứa tuổi, giới tính) kết hợp loại phương tiện đến mức độ thương vong (D1: Combining data, D3: Derived variables, D5: Quantifying uncertainty).<br>• **Câu hỏi 4 (Q4)**: Mối liên hệ giữa thao tác lái xe nguy hiểm và điểm va chạm ban đầu kiểm soát theo loại đường (D1: Combining data, D4: Confounder, D6: Robustness check). | **Trần Lê Minh Đức** | • Phân tích chi tiết Q3, Q4 trong `02_analysis.ipynb`<br>• Tối thiểu 2 biểu đồ trực quan chuẩn hóa cho mỗi câu hỏi |
+| | • **Câu hỏi 5 (Q5)**: Khảo sát mối tương quan giữa giới hạn tốc độ và rủi ro tử vong tại các nút giao thông (D2: Reshaping, D3: Derived variables, D5: Quantifying uncertainty). | **Từ Văn Khôi** | • Phân tích chi tiết Q5 trong `02_analysis.ipynb`<br>• Tối thiểu 2 biểu đồ trực quan chuẩn hóa |
+| **Giai đoạn 4: Xây dựng Mô hình Machine Learning** | • **Câu hỏi 6 (Q6 - ML)**:<br>&nbsp;&nbsp;1. Xác định bài toán dự đoán hỗ trợ điều phối cấp cứu 999, loại bỏ feature gây Data Leakage.<br>&nbsp;&nbsp;2. Phân chia tập dữ liệu theo thời gian (Time-based split).<br>&nbsp;&nbsp;3. So sánh Trivial Baseline vs Logistic Regression vs Random Forest/GBDT trong scikit-learn Pipeline.<br>&nbsp;&nbsp;4. Tinh chỉnh siêu tham số trên Train set, đánh giá trên Test set bằng metric phù hợp (PR-AUC, F1-Score cho lớp thiểu số).<br>&nbsp;&nbsp;5. Phân tích lỗi sai (Error Analysis: False Negatives/Positives).<br>&nbsp;&nbsp;6. Giải thích mô hình (Permutation Feature Importance). | **Từ Văn Khôi**<br>*(Hỗ trợ: Cả nhóm)* | • Hoàn thành toàn diện notebook `03_ml_question.ipynb`<br>• Module tái sử dụng trong `src/` |
+| **Giai đoạn 5: Tổng kết, Đánh giá & Bàn giao** | • Tổng hợp **3–5 Key findings** (nêu bật phát hiện bất ngờ nhất), **Limitations** và **Future work** (Mục 3.5).<br>• Viết **Individual Reflection** của từng thành viên (khó khăn, bài học, cách dùng LLM) và hoàn thiện `LLM_USAGE.md`.<br>• Thiết kế và hoàn thiện Slide báo cáo (`slides.pdf`).<br>• Kiểm tra tính tái lập toàn diện (Run All Cells trên môi trường sạch). | **Cả nhóm** | • Mục 3.5 hoàn chỉnh<br>• File `slides.pdf`<br>• File `LLM_USAGE.md`<br>• File `README.md` hoàn thiện |
 
 ## 2. Mô tả Bộ dữ liệu  
 
@@ -43,7 +55,8 @@
   1. Một số notebook cơ bản (như *"UK Accidents EDA & Insights"*) thường chỉ dừng lại ở thống kê mô tả 1 biến (đếm số vụ theo năm/tháng, vẽ biểu đồ tròn giới tính) hoặc một câu lệnh `groupby` đơn giản.
   2. Một số bài toán Machine Learning mẫu trên Kaggle thường dùng `train_test_split` ngẫu nhiên (dẫn đến rò rỉ dữ liệu theo thời gian) và đưa các cột xảy ra sau tai nạn (như số người bị thương) vào làm biến dự đoán.
 * *Điểm khác biệt và đóng góp độc lập của nhóm*:
-  
+  1. Các câu hỏi non-ML của nhóm được thiết kế chuyên sâu, kết hợp đa chiều: kiểm soát biến gây nhiễu (Confounder D4), trích xuất biến mới (D3), phân tích chuỗi thời gian/resampling (D2), kiểm định thống kê và khoảng tin cậy (D5), cùng kiểm tra độ vững (Robustness check D6).
+  2. Câu hỏi ML sử dụng kỹ thuật **Time-based Split** (phân chia theo thời gian thực tế), loại bỏ hoàn toàn hiện tượng rò rỉ thông tin (**Data Leakage**), xây dựng trọn vẹn trong **scikit-learn Pipeline** và phân tích lỗi sai chi tiết (Error Analysis).
 
 ---
 
@@ -52,6 +65,12 @@ Theo quy định đồ án dành cho nhóm 3 thành viên ($2 \times 3 = 6$ câu
 
 | STT | Loại | Người sở hữu | Tên câu hỏi nghiên cứu | Tiêu chí chiều sâu thỏa mãn |
 |:---:|:---:|:---:|:---|:---:|
+| **Q1** | Non-ML | Đinh Như Phát | **Tương tác giữa thời tiết xấu và khung giờ trong ngày**: Sự kết hợp giữa điều kiện thời tiết khắc nghiệt (mưa, sương mù, tuyết) và khung giờ cao điểm ảnh hưởng thế nào đến tỷ lệ tai nạn nghiêm trọng (Fatal & Serious), và rủi ro này có khác biệt giữa ngày trong tuần và ngày cuối tuần? | **D2** (Reshaping & time) + **D4** (Controlling for confounder) + **D5** (Quantifying uncertainty) |
+| **Q2** | Non-ML | Đinh Như Phát | **Hiệu quả của hạ tầng chiếu sáng ban đêm**: Sự hiện diện của đèn đường (Street lighting) vào ban đêm làm giảm nguy cơ tai nạn nghiêm trọng ở mức độ nào, và tác động này có duy trì nhất quán giữa khu vực đô thị (Urban) và nông thôn (Rural) hay không? | **D3** (Derived variables) + **D4** (Controlling for confounder) + **D6** (Robustness check) |
+| **Q3** | Non-ML | Trần Lê Minh Đức | **Nhân khẩu học tài xế và loại phương tiện điều khiển**: Tỷ lệ và mức độ tổn thất thương vong (`Number_of_Casualties`) phân hóa như thế nào giữa các nhóm lứa tuổi và giới tính tài xế khi xét riêng trên từng phân khúc phương tiện (ô tô con, mô tô 2 bánh, xe tải nặng)? | **D1** (Combining data) + **D3** (Derived variables) + **D5** (Quantifying uncertainty) |
+| **Q4** | Non-ML | Trần Lê Minh Đức | **Thao tác điều khiển nguy hiểm và điểm va chạm ban đầu**: Những hành vi lái xe nào (chuyển làn, vượt xe, rẽ gấp) có khả năng gây va chạm trực diện (head-on impact) cao nhất, và mối liên hệ này thay đổi thế nào sau khi kiểm soát theo yếu tố loại đường (đường 1 chiều vs đường đôi 2 chiều)? | **D1** (Combining data) + **D4** (Controlling for confounder) + **D6** (Robustness check) |
+| **Q5** | Non-ML | Từ Văn Khôi | **Giới hạn tốc độ và rủi ro tại nút giao thông**: Mức độ nghiêm trọng của tai nạn tương quan thế nào với giới hạn tốc độ (`Speed_limit`), và việc tai nạn xảy ra tại nút giao (Junction) có làm tăng đột biến tỷ lệ tử vong so với đường thẳng thông thường không? | **D2** (Reshaping & cross-tab) + **D3** (Derived variables) + **D5** (Quantifying uncertainty) |
+| **Q6** | **ML** | Từ Văn Khôi | **Mô hình dự đoán mức độ nghiêm trọng hỗ trợ điều phối cấp cứu (Emergency Dispatch)**: Xây dựng mô hình phân loại dự đoán nguy cơ tai nạn nghiêm trọng (Severe vs Slight) ngay khi nhận tin báo ban đầu tại hiện trường, chỉ sử dụng các đặc trưng sẵn có trước tai nạn nhằm hỗ trợ trung tâm cứu hộ 999 tối ưu hóa điều phối xe cấp cứu. | **Đầy đủ 6 yêu cầu ML**: Time-based split, Pipeline, Baseline comparison, Imbalance handling, Metric justification, Error analysis & Model interpretation. |
 
 
 ---
