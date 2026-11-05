@@ -46,11 +46,11 @@ Bảng phân chia công việc chi tiết:
 * **Giấy phép (License)**: **Open Government Licence (OGL v3.0)** & **Open Database License (ODbL)**. Dữ liệu mở, cho phép khai thác, phân tích, chia sẻ và phát triển cho cả mục đích giáo dục và thương mại kèm điều kiện ghi nhận nguồn gốc (*Attribution*).
 * **Phương pháp thu thập (Collection Method)**: Được cảnh sát địa phương ghi nhận tại hiện trường trên toàn UK theo mẫu chuẩn quốc gia **STATS19** khi có va chạm giao thông gây thương vong.
 * **Cấu trúc dữ liệu**:
-  1. `Accident_Information.csv`: Gần 1.6 triệu dòng, 34 cột đặc trưng (thời gian, thời tiết, ánh sáng, tốc độ giới hạn, vị trí địa lý, độ nghiêm trọng...).
+  1. `Accident_Information.csv`: Hơn 2 triệu dòng, 34 cột đặc trưng (thời gian, thời tiết, ánh sáng, tốc độ giới hạn, vị trí địa lý, độ nghiêm trọng...).
   2. `Vehicle_Information.csv`: Hơn 2.1 triệu dòng, 24 cột đặc trưng (loại xe, độ tuổi/giới tính tài xế, tình huống va chạm, điểm tác động đầu tiên...).
 
-### 2.1 Khai báo các công trình có sẵn (Declare Existing Work)
-Để đảm bảo tính liêm chính học thuật (Academic Integrity), nhóm đã khảo sát các phân tích công khai hiện có về tập dữ liệu này trên Kaggle:
+### 2.1 Khai báo các công trình có sẵn 
+Để đảm bảo tính liêm chính học thuật, nhóm đã khảo sát các phân tích công khai hiện có về tập dữ liệu này trên Kaggle:
 * *Kaggle Notebooks tham khảo*:
   1. Một số notebook cơ bản (như *"UK Accidents EDA & Insights"*) thường chỉ dừng lại ở thống kê mô tả 1 biến (đếm số vụ theo năm/tháng, vẽ biểu đồ tròn giới tính) hoặc một câu lệnh `groupby` đơn giản.
   2. Một số bài toán Machine Learning mẫu trên Kaggle thường dùng `train_test_split` ngẫu nhiên (dẫn đến rò rỉ dữ liệu theo thời gian) và đưa các cột xảy ra sau tai nạn (như số người bị thương) vào làm biến dự đoán.
