@@ -77,3 +77,5 @@ data/processed/*
 *.onnx
 
 CSC17104_2026_Final_Project.pdf 
+
+slides/*
