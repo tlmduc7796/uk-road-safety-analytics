@@ -162,5 +162,5 @@ uk-road-safety-analytics/
 
 ## 7. Liêm chính Học thuật  
 * Toàn bộ mã nguồn, các phân tích và suy luận trong đồ án đều do các thành viên nhóm tự thực hiện hoặc trích dẫn nguồn đầy đủ.
-* Việc sử dụng các mô hình ngôn ngữ lớn (LLMs) chỉ đóng vai trò trợ giảng giải thích khái niệm / gỡ lỗi cú pháp và được ghi nhận chi tiết tại [`LLM_USAGE.md`](LLM_USAGE.md).
+* Việc sử dụng các mô hình ngôn ngữ lớn (LLMs) chỉ đóng vai trò trợ giảng giải thích khái niệm / gỡ lỗi cú pháp / hỗ trợ tìm kiếm tài liệu tham khảo và được ghi nhận chi tiết tại [`LLM_USAGE.md`](LLM_USAGE.md).
 
